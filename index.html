@@ -41,6 +41,11 @@ const PENGATURAN = {
                Contoh: { text: "Mediasi", points: 80, keywords: "mediasi, mediator" }
                Jika tidak ditulis, teks jawaban dipakai sebagai kata kunci.
   Cari soal: Ctrl+F lalu ketik "Question 045" (ganti nomornya).
+  - alternativeAnswers : JAWABAN ALTERNATIF (tersembunyi, tidak pernah tampil di layar/proyektor).
+               Format: { text: "Burung Unta", slot: 3 }  -> jika peserta menjawab itu, SLOT 3 yang dibuka
+               dan diberi poin slot 3. slot = nomor survei 1-7. Opsional: keywords: "onta, burung unta".
+               Contoh menambah: alternativeAnswers: [ { text: "Kasuari", slot: 3 }, { text: "Bangau", slot: 2 } ]
+               Tidak ada alternatif? Biarkan array kosong: alternativeAnswers: []
 ====================================================================== -->
 <script id="bank-soal">
 // ==================================================
@@ -60,6 +65,11 @@ const questionBank = [
       { text: "Buka jendela", points: 30 },
       { text: "Cuci muka", points: 20 },
       { text: "Berteduh", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 001-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 001-B", slot: 2 }
     ]
   },
 
@@ -74,6 +84,11 @@ const questionBank = [
       { text: "Kangguru", points: 30 },
       { text: "Penguin", points: 20 },
       { text: "Burung unta", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 002-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 002-B", slot: 2 }
     ]
   },
 
@@ -88,6 +103,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 003-E", points: 30 },
       { text: "DUMMY ANSWER 003-F", points: 20 },
       { text: "DUMMY ANSWER 003-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 003-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 003-B", slot: 2 }
     ]
   },
 
@@ -102,6 +122,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 004-E", points: 30 },
       { text: "DUMMY ANSWER 004-F", points: 20 },
       { text: "DUMMY ANSWER 004-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 004-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 004-B", slot: 2 }
     ]
   },
 
@@ -116,6 +141,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 005-E", points: 30 },
       { text: "DUMMY ANSWER 005-F", points: 20 },
       { text: "DUMMY ANSWER 005-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 005-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 005-B", slot: 2 }
     ]
   },
 
@@ -130,6 +160,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 006-E", points: 30 },
       { text: "DUMMY ANSWER 006-F", points: 20 },
       { text: "DUMMY ANSWER 006-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 006-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 006-B", slot: 2 }
     ]
   },
 
@@ -144,6 +179,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 007-E", points: 30 },
       { text: "DUMMY ANSWER 007-F", points: 20 },
       { text: "DUMMY ANSWER 007-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 007-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 007-B", slot: 2 }
     ]
   },
 
@@ -158,6 +198,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 008-E", points: 30 },
       { text: "DUMMY ANSWER 008-F", points: 20 },
       { text: "DUMMY ANSWER 008-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 008-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 008-B", slot: 2 }
     ]
   },
 
@@ -172,6 +217,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 009-E", points: 30 },
       { text: "DUMMY ANSWER 009-F", points: 20 },
       { text: "DUMMY ANSWER 009-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 009-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 009-B", slot: 2 }
     ]
   },
 
@@ -186,6 +236,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 010-E", points: 30 },
       { text: "DUMMY ANSWER 010-F", points: 20 },
       { text: "DUMMY ANSWER 010-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 010-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 010-B", slot: 2 }
     ]
   },
 
@@ -200,6 +255,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 011-E", points: 30 },
       { text: "DUMMY ANSWER 011-F", points: 20 },
       { text: "DUMMY ANSWER 011-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 011-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 011-B", slot: 2 }
     ]
   },
 
@@ -214,6 +274,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 012-E", points: 30 },
       { text: "DUMMY ANSWER 012-F", points: 20 },
       { text: "DUMMY ANSWER 012-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 012-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 012-B", slot: 2 }
     ]
   },
 
@@ -228,6 +293,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 013-E", points: 30 },
       { text: "DUMMY ANSWER 013-F", points: 20 },
       { text: "DUMMY ANSWER 013-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 013-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 013-B", slot: 2 }
     ]
   },
 
@@ -242,6 +312,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 014-E", points: 30 },
       { text: "DUMMY ANSWER 014-F", points: 20 },
       { text: "DUMMY ANSWER 014-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 014-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 014-B", slot: 2 }
     ]
   },
 
@@ -256,6 +331,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 015-E", points: 30 },
       { text: "DUMMY ANSWER 015-F", points: 20 },
       { text: "DUMMY ANSWER 015-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 015-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 015-B", slot: 2 }
     ]
   },
 
@@ -270,6 +350,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 016-E", points: 30 },
       { text: "DUMMY ANSWER 016-F", points: 20 },
       { text: "DUMMY ANSWER 016-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 016-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 016-B", slot: 2 }
     ]
   },
 
@@ -284,6 +369,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 017-E", points: 30 },
       { text: "DUMMY ANSWER 017-F", points: 20 },
       { text: "DUMMY ANSWER 017-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 017-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 017-B", slot: 2 }
     ]
   },
 
@@ -298,6 +388,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 018-E", points: 30 },
       { text: "DUMMY ANSWER 018-F", points: 20 },
       { text: "DUMMY ANSWER 018-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 018-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 018-B", slot: 2 }
     ]
   },
 
@@ -312,6 +407,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 019-E", points: 30 },
       { text: "DUMMY ANSWER 019-F", points: 20 },
       { text: "DUMMY ANSWER 019-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 019-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 019-B", slot: 2 }
     ]
   },
 
@@ -326,6 +426,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 020-E", points: 30 },
       { text: "DUMMY ANSWER 020-F", points: 20 },
       { text: "DUMMY ANSWER 020-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 020-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 020-B", slot: 2 }
     ]
   },
 
@@ -340,6 +445,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 021-E", points: 30 },
       { text: "DUMMY ANSWER 021-F", points: 20 },
       { text: "DUMMY ANSWER 021-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 021-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 021-B", slot: 2 }
     ]
   },
 
@@ -354,6 +464,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 022-E", points: 30 },
       { text: "DUMMY ANSWER 022-F", points: 20 },
       { text: "DUMMY ANSWER 022-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 022-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 022-B", slot: 2 }
     ]
   },
 
@@ -368,6 +483,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 023-E", points: 30 },
       { text: "DUMMY ANSWER 023-F", points: 20 },
       { text: "DUMMY ANSWER 023-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 023-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 023-B", slot: 2 }
     ]
   },
 
@@ -382,6 +502,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 024-E", points: 30 },
       { text: "DUMMY ANSWER 024-F", points: 20 },
       { text: "DUMMY ANSWER 024-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 024-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 024-B", slot: 2 }
     ]
   },
 
@@ -396,6 +521,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 025-E", points: 30 },
       { text: "DUMMY ANSWER 025-F", points: 20 },
       { text: "DUMMY ANSWER 025-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 025-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 025-B", slot: 2 }
     ]
   },
 
@@ -410,6 +540,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 026-E", points: 30 },
       { text: "DUMMY ANSWER 026-F", points: 20 },
       { text: "DUMMY ANSWER 026-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 026-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 026-B", slot: 2 }
     ]
   },
 
@@ -424,6 +559,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 027-E", points: 30 },
       { text: "DUMMY ANSWER 027-F", points: 20 },
       { text: "DUMMY ANSWER 027-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 027-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 027-B", slot: 2 }
     ]
   },
 
@@ -438,6 +578,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 028-E", points: 30 },
       { text: "DUMMY ANSWER 028-F", points: 20 },
       { text: "DUMMY ANSWER 028-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 028-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 028-B", slot: 2 }
     ]
   },
 
@@ -452,6 +597,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 029-E", points: 30 },
       { text: "DUMMY ANSWER 029-F", points: 20 },
       { text: "DUMMY ANSWER 029-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 029-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 029-B", slot: 2 }
     ]
   },
 
@@ -466,6 +616,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 030-E", points: 30 },
       { text: "DUMMY ANSWER 030-F", points: 20 },
       { text: "DUMMY ANSWER 030-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 030-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 030-B", slot: 2 }
     ]
   },
 
@@ -480,6 +635,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 031-E", points: 30 },
       { text: "DUMMY ANSWER 031-F", points: 20 },
       { text: "DUMMY ANSWER 031-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 031-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 031-B", slot: 2 }
     ]
   },
 
@@ -494,6 +654,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 032-E", points: 30 },
       { text: "DUMMY ANSWER 032-F", points: 20 },
       { text: "DUMMY ANSWER 032-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 032-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 032-B", slot: 2 }
     ]
   },
 
@@ -508,6 +673,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 033-E", points: 30 },
       { text: "DUMMY ANSWER 033-F", points: 20 },
       { text: "DUMMY ANSWER 033-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 033-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 033-B", slot: 2 }
     ]
   },
 
@@ -522,6 +692,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 034-E", points: 30 },
       { text: "DUMMY ANSWER 034-F", points: 20 },
       { text: "DUMMY ANSWER 034-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 034-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 034-B", slot: 2 }
     ]
   },
 
@@ -536,6 +711,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 035-E", points: 30 },
       { text: "DUMMY ANSWER 035-F", points: 20 },
       { text: "DUMMY ANSWER 035-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 035-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 035-B", slot: 2 }
     ]
   },
 
@@ -550,6 +730,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 036-E", points: 30 },
       { text: "DUMMY ANSWER 036-F", points: 20 },
       { text: "DUMMY ANSWER 036-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 036-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 036-B", slot: 2 }
     ]
   },
 
@@ -564,6 +749,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 037-E", points: 30 },
       { text: "DUMMY ANSWER 037-F", points: 20 },
       { text: "DUMMY ANSWER 037-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 037-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 037-B", slot: 2 }
     ]
   },
 
@@ -578,6 +768,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 038-E", points: 30 },
       { text: "DUMMY ANSWER 038-F", points: 20 },
       { text: "DUMMY ANSWER 038-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 038-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 038-B", slot: 2 }
     ]
   },
 
@@ -592,6 +787,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 039-E", points: 30 },
       { text: "DUMMY ANSWER 039-F", points: 20 },
       { text: "DUMMY ANSWER 039-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 039-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 039-B", slot: 2 }
     ]
   },
 
@@ -606,6 +806,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 040-E", points: 30 },
       { text: "DUMMY ANSWER 040-F", points: 20 },
       { text: "DUMMY ANSWER 040-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 040-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 040-B", slot: 2 }
     ]
   },
 
@@ -620,6 +825,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 041-E", points: 30 },
       { text: "DUMMY ANSWER 041-F", points: 20 },
       { text: "DUMMY ANSWER 041-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 041-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 041-B", slot: 2 }
     ]
   },
 
@@ -634,6 +844,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 042-E", points: 30 },
       { text: "DUMMY ANSWER 042-F", points: 20 },
       { text: "DUMMY ANSWER 042-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 042-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 042-B", slot: 2 }
     ]
   },
 
@@ -648,6 +863,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 043-E", points: 30 },
       { text: "DUMMY ANSWER 043-F", points: 20 },
       { text: "DUMMY ANSWER 043-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 043-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 043-B", slot: 2 }
     ]
   },
 
@@ -662,6 +882,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 044-E", points: 30 },
       { text: "DUMMY ANSWER 044-F", points: 20 },
       { text: "DUMMY ANSWER 044-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 044-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 044-B", slot: 2 }
     ]
   },
 
@@ -676,6 +901,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 045-E", points: 30 },
       { text: "DUMMY ANSWER 045-F", points: 20 },
       { text: "DUMMY ANSWER 045-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 045-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 045-B", slot: 2 }
     ]
   },
 
@@ -690,6 +920,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 046-E", points: 30 },
       { text: "DUMMY ANSWER 046-F", points: 20 },
       { text: "DUMMY ANSWER 046-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 046-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 046-B", slot: 2 }
     ]
   },
 
@@ -704,6 +939,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 047-E", points: 30 },
       { text: "DUMMY ANSWER 047-F", points: 20 },
       { text: "DUMMY ANSWER 047-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 047-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 047-B", slot: 2 }
     ]
   },
 
@@ -718,6 +958,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 048-E", points: 30 },
       { text: "DUMMY ANSWER 048-F", points: 20 },
       { text: "DUMMY ANSWER 048-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 048-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 048-B", slot: 2 }
     ]
   },
 
@@ -732,6 +977,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 049-E", points: 30 },
       { text: "DUMMY ANSWER 049-F", points: 20 },
       { text: "DUMMY ANSWER 049-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 049-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 049-B", slot: 2 }
     ]
   },
 
@@ -746,6 +996,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 050-E", points: 30 },
       { text: "DUMMY ANSWER 050-F", points: 20 },
       { text: "DUMMY ANSWER 050-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 050-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 050-B", slot: 2 }
     ]
   },
 
@@ -760,6 +1015,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 051-E", points: 30 },
       { text: "DUMMY ANSWER 051-F", points: 20 },
       { text: "DUMMY ANSWER 051-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 051-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 051-B", slot: 2 }
     ]
   },
 
@@ -774,6 +1034,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 052-E", points: 30 },
       { text: "DUMMY ANSWER 052-F", points: 20 },
       { text: "DUMMY ANSWER 052-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 052-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 052-B", slot: 2 }
     ]
   },
 
@@ -788,6 +1053,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 053-E", points: 30 },
       { text: "DUMMY ANSWER 053-F", points: 20 },
       { text: "DUMMY ANSWER 053-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 053-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 053-B", slot: 2 }
     ]
   },
 
@@ -802,6 +1072,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 054-E", points: 30 },
       { text: "DUMMY ANSWER 054-F", points: 20 },
       { text: "DUMMY ANSWER 054-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 054-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 054-B", slot: 2 }
     ]
   },
 
@@ -816,6 +1091,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 055-E", points: 30 },
       { text: "DUMMY ANSWER 055-F", points: 20 },
       { text: "DUMMY ANSWER 055-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 055-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 055-B", slot: 2 }
     ]
   },
 
@@ -830,6 +1110,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 056-E", points: 30 },
       { text: "DUMMY ANSWER 056-F", points: 20 },
       { text: "DUMMY ANSWER 056-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 056-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 056-B", slot: 2 }
     ]
   },
 
@@ -844,6 +1129,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 057-E", points: 30 },
       { text: "DUMMY ANSWER 057-F", points: 20 },
       { text: "DUMMY ANSWER 057-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 057-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 057-B", slot: 2 }
     ]
   },
 
@@ -858,6 +1148,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 058-E", points: 30 },
       { text: "DUMMY ANSWER 058-F", points: 20 },
       { text: "DUMMY ANSWER 058-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 058-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 058-B", slot: 2 }
     ]
   },
 
@@ -872,6 +1167,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 059-E", points: 30 },
       { text: "DUMMY ANSWER 059-F", points: 20 },
       { text: "DUMMY ANSWER 059-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 059-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 059-B", slot: 2 }
     ]
   },
 
@@ -886,6 +1186,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 060-E", points: 30 },
       { text: "DUMMY ANSWER 060-F", points: 20 },
       { text: "DUMMY ANSWER 060-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 060-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 060-B", slot: 2 }
     ]
   },
 
@@ -900,6 +1205,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 061-E", points: 30 },
       { text: "DUMMY ANSWER 061-F", points: 20 },
       { text: "DUMMY ANSWER 061-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 061-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 061-B", slot: 2 }
     ]
   },
 
@@ -914,6 +1224,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 062-E", points: 30 },
       { text: "DUMMY ANSWER 062-F", points: 20 },
       { text: "DUMMY ANSWER 062-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 062-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 062-B", slot: 2 }
     ]
   },
 
@@ -928,6 +1243,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 063-E", points: 30 },
       { text: "DUMMY ANSWER 063-F", points: 20 },
       { text: "DUMMY ANSWER 063-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 063-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 063-B", slot: 2 }
     ]
   },
 
@@ -942,6 +1262,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 064-E", points: 30 },
       { text: "DUMMY ANSWER 064-F", points: 20 },
       { text: "DUMMY ANSWER 064-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 064-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 064-B", slot: 2 }
     ]
   },
 
@@ -956,6 +1281,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 065-E", points: 30 },
       { text: "DUMMY ANSWER 065-F", points: 20 },
       { text: "DUMMY ANSWER 065-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 065-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 065-B", slot: 2 }
     ]
   },
 
@@ -970,6 +1300,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 066-E", points: 30 },
       { text: "DUMMY ANSWER 066-F", points: 20 },
       { text: "DUMMY ANSWER 066-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 066-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 066-B", slot: 2 }
     ]
   },
 
@@ -984,6 +1319,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 067-E", points: 30 },
       { text: "DUMMY ANSWER 067-F", points: 20 },
       { text: "DUMMY ANSWER 067-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 067-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 067-B", slot: 2 }
     ]
   },
 
@@ -998,6 +1338,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 068-E", points: 30 },
       { text: "DUMMY ANSWER 068-F", points: 20 },
       { text: "DUMMY ANSWER 068-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 068-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 068-B", slot: 2 }
     ]
   },
 
@@ -1012,6 +1357,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 069-E", points: 30 },
       { text: "DUMMY ANSWER 069-F", points: 20 },
       { text: "DUMMY ANSWER 069-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 069-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 069-B", slot: 2 }
     ]
   },
 
@@ -1026,6 +1376,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 070-E", points: 30 },
       { text: "DUMMY ANSWER 070-F", points: 20 },
       { text: "DUMMY ANSWER 070-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 070-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 070-B", slot: 2 }
     ]
   },
 
@@ -1040,6 +1395,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 071-E", points: 30 },
       { text: "DUMMY ANSWER 071-F", points: 20 },
       { text: "DUMMY ANSWER 071-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 071-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 071-B", slot: 2 }
     ]
   },
 
@@ -1054,6 +1414,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 072-E", points: 30 },
       { text: "DUMMY ANSWER 072-F", points: 20 },
       { text: "DUMMY ANSWER 072-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 072-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 072-B", slot: 2 }
     ]
   },
 
@@ -1068,6 +1433,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 073-E", points: 30 },
       { text: "DUMMY ANSWER 073-F", points: 20 },
       { text: "DUMMY ANSWER 073-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 073-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 073-B", slot: 2 }
     ]
   },
 
@@ -1082,6 +1452,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 074-E", points: 30 },
       { text: "DUMMY ANSWER 074-F", points: 20 },
       { text: "DUMMY ANSWER 074-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 074-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 074-B", slot: 2 }
     ]
   },
 
@@ -1096,6 +1471,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 075-E", points: 30 },
       { text: "DUMMY ANSWER 075-F", points: 20 },
       { text: "DUMMY ANSWER 075-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 075-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 075-B", slot: 2 }
     ]
   },
 
@@ -1110,6 +1490,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 076-E", points: 30 },
       { text: "DUMMY ANSWER 076-F", points: 20 },
       { text: "DUMMY ANSWER 076-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 076-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 076-B", slot: 2 }
     ]
   },
 
@@ -1124,6 +1509,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 077-E", points: 30 },
       { text: "DUMMY ANSWER 077-F", points: 20 },
       { text: "DUMMY ANSWER 077-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 077-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 077-B", slot: 2 }
     ]
   },
 
@@ -1138,6 +1528,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 078-E", points: 30 },
       { text: "DUMMY ANSWER 078-F", points: 20 },
       { text: "DUMMY ANSWER 078-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 078-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 078-B", slot: 2 }
     ]
   },
 
@@ -1152,6 +1547,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 079-E", points: 30 },
       { text: "DUMMY ANSWER 079-F", points: 20 },
       { text: "DUMMY ANSWER 079-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 079-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 079-B", slot: 2 }
     ]
   },
 
@@ -1166,6 +1566,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 080-E", points: 30 },
       { text: "DUMMY ANSWER 080-F", points: 20 },
       { text: "DUMMY ANSWER 080-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 080-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 080-B", slot: 2 }
     ]
   },
 
@@ -1180,6 +1585,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 081-E", points: 30 },
       { text: "DUMMY ANSWER 081-F", points: 20 },
       { text: "DUMMY ANSWER 081-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 081-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 081-B", slot: 2 }
     ]
   },
 
@@ -1194,6 +1604,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 082-E", points: 30 },
       { text: "DUMMY ANSWER 082-F", points: 20 },
       { text: "DUMMY ANSWER 082-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 082-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 082-B", slot: 2 }
     ]
   },
 
@@ -1208,6 +1623,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 083-E", points: 30 },
       { text: "DUMMY ANSWER 083-F", points: 20 },
       { text: "DUMMY ANSWER 083-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 083-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 083-B", slot: 2 }
     ]
   },
 
@@ -1222,6 +1642,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 084-E", points: 30 },
       { text: "DUMMY ANSWER 084-F", points: 20 },
       { text: "DUMMY ANSWER 084-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 084-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 084-B", slot: 2 }
     ]
   },
 
@@ -1236,6 +1661,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 085-E", points: 30 },
       { text: "DUMMY ANSWER 085-F", points: 20 },
       { text: "DUMMY ANSWER 085-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 085-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 085-B", slot: 2 }
     ]
   },
 
@@ -1250,6 +1680,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 086-E", points: 30 },
       { text: "DUMMY ANSWER 086-F", points: 20 },
       { text: "DUMMY ANSWER 086-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 086-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 086-B", slot: 2 }
     ]
   },
 
@@ -1264,6 +1699,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 087-E", points: 30 },
       { text: "DUMMY ANSWER 087-F", points: 20 },
       { text: "DUMMY ANSWER 087-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 087-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 087-B", slot: 2 }
     ]
   },
 
@@ -1278,6 +1718,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 088-E", points: 30 },
       { text: "DUMMY ANSWER 088-F", points: 20 },
       { text: "DUMMY ANSWER 088-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 088-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 088-B", slot: 2 }
     ]
   },
 
@@ -1292,6 +1737,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 089-E", points: 30 },
       { text: "DUMMY ANSWER 089-F", points: 20 },
       { text: "DUMMY ANSWER 089-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 089-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 089-B", slot: 2 }
     ]
   },
 
@@ -1306,6 +1756,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 090-E", points: 30 },
       { text: "DUMMY ANSWER 090-F", points: 20 },
       { text: "DUMMY ANSWER 090-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 090-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 090-B", slot: 2 }
     ]
   },
 
@@ -1320,6 +1775,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 091-E", points: 30 },
       { text: "DUMMY ANSWER 091-F", points: 20 },
       { text: "DUMMY ANSWER 091-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 091-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 091-B", slot: 2 }
     ]
   },
 
@@ -1334,6 +1794,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 092-E", points: 30 },
       { text: "DUMMY ANSWER 092-F", points: 20 },
       { text: "DUMMY ANSWER 092-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 092-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 092-B", slot: 2 }
     ]
   },
 
@@ -1348,6 +1813,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 093-E", points: 30 },
       { text: "DUMMY ANSWER 093-F", points: 20 },
       { text: "DUMMY ANSWER 093-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 093-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 093-B", slot: 2 }
     ]
   },
 
@@ -1362,6 +1832,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 094-E", points: 30 },
       { text: "DUMMY ANSWER 094-F", points: 20 },
       { text: "DUMMY ANSWER 094-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 094-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 094-B", slot: 2 }
     ]
   },
 
@@ -1376,6 +1851,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 095-E", points: 30 },
       { text: "DUMMY ANSWER 095-F", points: 20 },
       { text: "DUMMY ANSWER 095-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 095-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 095-B", slot: 2 }
     ]
   },
 
@@ -1390,6 +1870,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 096-E", points: 30 },
       { text: "DUMMY ANSWER 096-F", points: 20 },
       { text: "DUMMY ANSWER 096-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 096-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 096-B", slot: 2 }
     ]
   },
 
@@ -1404,6 +1889,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 097-E", points: 30 },
       { text: "DUMMY ANSWER 097-F", points: 20 },
       { text: "DUMMY ANSWER 097-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 097-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 097-B", slot: 2 }
     ]
   },
 
@@ -1418,6 +1908,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 098-E", points: 30 },
       { text: "DUMMY ANSWER 098-F", points: 20 },
       { text: "DUMMY ANSWER 098-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 098-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 098-B", slot: 2 }
     ]
   },
 
@@ -1432,6 +1927,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 099-E", points: 30 },
       { text: "DUMMY ANSWER 099-F", points: 20 },
       { text: "DUMMY ANSWER 099-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 099-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 099-B", slot: 2 }
     ]
   },
 
@@ -1446,6 +1946,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 100-E", points: 30 },
       { text: "DUMMY ANSWER 100-F", points: 20 },
       { text: "DUMMY ANSWER 100-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 100-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 100-B", slot: 2 }
     ]
   },
 
@@ -1460,6 +1965,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 101-E", points: 30 },
       { text: "DUMMY ANSWER 101-F", points: 20 },
       { text: "DUMMY ANSWER 101-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 101-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 101-B", slot: 2 }
     ]
   },
 
@@ -1474,6 +1984,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 102-E", points: 30 },
       { text: "DUMMY ANSWER 102-F", points: 20 },
       { text: "DUMMY ANSWER 102-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 102-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 102-B", slot: 2 }
     ]
   },
 
@@ -1488,6 +2003,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 103-E", points: 30 },
       { text: "DUMMY ANSWER 103-F", points: 20 },
       { text: "DUMMY ANSWER 103-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 103-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 103-B", slot: 2 }
     ]
   },
 
@@ -1502,6 +2022,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 104-E", points: 30 },
       { text: "DUMMY ANSWER 104-F", points: 20 },
       { text: "DUMMY ANSWER 104-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 104-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 104-B", slot: 2 }
     ]
   },
 
@@ -1516,6 +2041,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 105-E", points: 30 },
       { text: "DUMMY ANSWER 105-F", points: 20 },
       { text: "DUMMY ANSWER 105-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 105-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 105-B", slot: 2 }
     ]
   },
 
@@ -1530,6 +2060,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 106-E", points: 30 },
       { text: "DUMMY ANSWER 106-F", points: 20 },
       { text: "DUMMY ANSWER 106-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 106-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 106-B", slot: 2 }
     ]
   },
 
@@ -1544,6 +2079,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 107-E", points: 30 },
       { text: "DUMMY ANSWER 107-F", points: 20 },
       { text: "DUMMY ANSWER 107-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 107-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 107-B", slot: 2 }
     ]
   },
 
@@ -1558,6 +2098,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 108-E", points: 30 },
       { text: "DUMMY ANSWER 108-F", points: 20 },
       { text: "DUMMY ANSWER 108-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 108-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 108-B", slot: 2 }
     ]
   },
 
@@ -1572,6 +2117,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 109-E", points: 30 },
       { text: "DUMMY ANSWER 109-F", points: 20 },
       { text: "DUMMY ANSWER 109-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 109-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 109-B", slot: 2 }
     ]
   },
 
@@ -1586,6 +2136,11 @@ const questionBank = [
       { text: "DUMMY ANSWER 110-E", points: 30 },
       { text: "DUMMY ANSWER 110-F", points: 20 },
       { text: "DUMMY ANSWER 110-G", points: 10 }
+    ],
+    // alternativeAnswers: DUMMY (ganti sendiri). slot = nomor survei 1-7 yang dibuka & diberi poin. Tidak tampil di layar.
+    alternativeAnswers: [
+      { text: "DUMMY ALTERNATIVE 110-A", slot: 1 },
+      { text: "DUMMY ALTERNATIVE 110-B", slot: 2 }
     ]
   }
 
@@ -1718,6 +2273,8 @@ button:hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible{ou
 #ov.show{display:grid;animation:pop .9s forwards}
 @keyframes pop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(1.1);opacity:0}}
 
+#ctl label.vol{display:flex;align-items:center;gap:6px;font-weight:700}#ctl label.vol input{padding:0;min-width:90px}
+
 /* --- layar kemenangan --- */
 #modal{position:fixed;inset:0;background:rgba(0,0,20,.88);display:none;place-items:center;z-index:30;text-align:center}
 #modal.show{display:grid}
@@ -1747,6 +2304,7 @@ button:hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible{ou
   <button class="y" onclick="gantiTim()">Ganti Tim</button>
   <button onclick="resetX()">Reset ❌</button>
   <button class="p" onclick="bukaSemua()">Buka Semua Jawaban</button>
+  <label class="vol">🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></label>
   <button class="g" id="nx" onclick="berikutnya()">Soal Berikutnya</button>
   <button class="r" onclick="if(confirm('Ulangi game dari awal?'))mulai()">Reset Game</button>
 </div>
@@ -1762,6 +2320,8 @@ if (questionBank.length !== 110) console.warn(`Bank soal berisi ${questionBank.l
 questionBank.forEach((s, n) => {
   if (!s.answers || s.answers.length !== 7) console.warn(`Question ${String(n+1).padStart(3,'0')} harus punya 7 jawaban`);
   (s.answers||[]).forEach((a, i) => { if (typeof a.points !== 'number') console.warn(`Question ${n+1} jawaban ${i+1}: points harus angka`); });
+  if (!Array.isArray(s.alternativeAnswers)) console.warn(`Question ${n+1}: alternativeAnswers belum ada (isi [] jika kosong)`);
+  (s.alternativeAnswers||[]).forEach(a => { if (!a.text || !Number.isInteger(a.slot) || a.slot < 1 || a.slot > (s.answers||[]).length) console.warn(`Question ${n+1}: alternatif "${a.text}" slot harus 1-${(s.answers||[]).length}`); });
 });
 // Urutan main = gabungan soal semua babak (lihat PENGATURAN.babak)
 const URUTAN = [];
@@ -1770,13 +2330,26 @@ PENGATURAN.babak.forEach((B, bi) => B.soal.forEach(n => {
 let no, skor, skorB, salahCount, aktif, pemain, curi, selesaiRonde, bank, terbuka;
 
 /* ---- suara (Web Audio) ---- */
-let ac;
+let ac, VOL = 1;
+try { const v = parseFloat(localStorage.getItem('f100vol')); if(v >= 0 && v <= 1) VOL = v; } catch(e){}
+$('vol').value = VOL;
+$('vol').addEventListener('input', e => { VOL = +e.target.value; try { localStorage.setItem('f100vol', VOL); } catch(x){} });
 function nada(f, t0, d, tipe, v){ ac = ac || new (window.AudioContext||window.webkitAudioContext)();
   const o = ac.createOscillator(), g = ac.createGain(); o.type = tipe||'sine'; o.frequency.value = f;
-  g.gain.setValueAtTime(v||.2, ac.currentTime+t0); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime+t0+d);
+  g.gain.setValueAtTime(Math.max((v||.2)*VOL,.0001), ac.currentTime+t0); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime+t0+d);
   o.connect(g); g.connect(ac.destination); o.start(ac.currentTime+t0); o.stop(ac.currentTime+t0+d); }
-const suaraBenar  = () => [880,1175,1568].forEach((f,i) => nada(f,i*.1,.4,'triangle'));
-const suaraSalah  = () => { nada(110,0,.7,'sawtooth',.3); nada(82,0,.7,'square',.2); };
+const synthBenar = () => [880,1175,1568].forEach((f,i) => nada(f,i*.1,.4,'triangle'));
+const synthSalah = () => { nada(110,0,.7,'sawtooth',.3); nada(82,0,.7,'square',.2); };
+// MP3 kustom: assets/audio/benar.mp3 & salah.mp3. Jika file gagal dimuat, otomatis pakai suara bawaan (synth).
+const SFX = {};
+['benar','salah'].forEach(n => { const a = new Audio(`assets/audio/${n}.mp3`); a.preload = 'auto';
+  a.addEventListener('error', () => console.warn(`assets/audio/${n}.mp3 gagal dimuat, memakai suara bawaan`)); SFX[n] = a; });
+function putar(n, cadangan){                      // hanya dipanggil saat ada penilaian, tidak saat load/render
+  const a = SFX[n]; if(!a || a.error) return cadangan();
+  try { a.pause(); a.currentTime = 0; a.volume = VOL;   // hentikan & ulang dari awal: tidak bertumpuk
+    const p = a.play(); if(p && p.catch) p.catch(() => cadangan()); } catch(e){ cadangan(); } }
+const suaraBenar  = () => putar('benar', synthBenar);
+const suaraSalah  = () => putar('salah', synthSalah);
 const suaraMenang = () => [523,659,784,1047,784,1047,1319].forEach((f,i) => nada(f,i*.18,.35,'square',.15));
 
 /* ---- alur game ---- */
@@ -1812,18 +2385,19 @@ function lev(a,b){ const d=[]; for(let i=0;i<=a.length;i++) d[i]=[i]; for(let j=
   for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++)
     d[i][j]=Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
   return d[a.length][b.length]; }
+const cocok = (s, kata, daftar) => daftar.split(',').some(k0 => { const k = bersih(k0); if(!k) return false;
+  if(s.includes(k) || (s.length>=4 && k.includes(s))) return true;
+  return kata.some(w => w.length>=5 && k.length>=5 && !k.includes(' ') && lev(w,k) <= (k.length>7?2:1)); });
 function cari(teks){
   const s = bersih(teks); if(!s) return -1;
-  const jaw = URUTAN[no].s.answers;
+  const q = URUTAN[no].s, jaw = q.answers;
   if(/^[1-9]$/.test(s) && +s <= jaw.length) return +s-1;   // ketik angka = buka nomor itu
   const kata = s.split(' ');
-  for(let i=0;i<jaw.length;i++){
-    if(terbuka[i]) continue;
-    for(const k0 of (jaw[i].keywords || jaw[i].text).split(',')){
-      const k = bersih(k0); if(!k) continue;
-      if(s.includes(k) || (s.length>=4 && k.includes(s))) return i;
-      for(const w of kata) if(w.length>=5 && k.length>=5 && !k.includes(' ') && lev(w,k) <= (k.length>7?2:1)) return i;
-    }
+  for(let i=0;i<jaw.length;i++)                              // 1) jawaban utama (belum terbuka)
+    if(!terbuka[i] && cocok(s, kata, jaw[i].keywords || jaw[i].text)) return i;
+  for(const a of (q.alternativeAnswers || [])){              // 2) jawaban alternatif -> slot utama terkait
+    const i = a.slot - 1;                                    //    (slot sudah terbuka = sama seperti jawaban ulang)
+    if(jaw[i] && !terbuka[i] && cocok(s, kata, a.keywords || a.text)) return i;
   }
   return -1;
 }

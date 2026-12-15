@@ -74,11 +74,7 @@ const PENGATURAN = {
     // baru tim berikutnya. Ubah susunan di bawah jika panitia meminta urutan lain.
     urutan: [[0,0],[0,1],[1,0],[1,1]],
     jumlahSoal: 5,                   // jumlah soal Bonus per pertandingan
-    // SOAL BONUS = bonusQuestions (milik sendiri) + soal PINJAMAN dari questionBank (nomor di bawah).
-    // Tiap pertandingan baru memakai 5 soal Bonus yang belum terpakai. Soal pinjaman otomatis
-    // DIKELUARKAN dari undian Babak 1/2 supaya tidak bentrok. Edit daftar ini bila perlu.
-    pinjamDariBank: [95,96,98,101,104,105,107,108,109,113],
-    skalaPoinPinjaman: [30,25,20,15,10]   // soal pinjaman: 5 jawaban teratas, poin disamakan dengan skala Bonus
+    // Bank Bonus = bonusQuestions (45 soal khusus). Tiap pertandingan memakai 5 soal acak yang belum terpakai.
   }
   // Bracket / penyisihan / semifinal / final / pembagian kelas TIDAK dikelola aplikasi ini (dicatat manual oleh panitia).
 };
@@ -108,15 +104,15 @@ const questionBank = [
 
   // ---------- Question 001 ----------
   {
-    question: "Benda apa yang selalu ada di kamar mandi",
+    question: "Bagaimana cara merayu cewe",
     answers: [
-      { text: "Sabun", points: 49 },
-      { text: "Gayung", points: 30 },
-      { text: "sikat gigi", points: 27 },
-      { text: "Ember", points: 25 },
-      { text: "Air", points: 20 },
-      { text: "Sampo", points: 18 },
-      { text: "odol", points: 13 }
+      { text: "Gombal", points: 49 },
+      { text: "Memberi bunga", points: 30 },
+      { text: "cat calling", points: 27 },
+      { text: "Kasih hadiah", points: 25 },
+      { text: "Kasih Kasih coklat", points: 20 },
+      { text: "Di chat", points: 18 },
+      { text: "Di peluk", points: 13 }
     ],
     alternativeAnswers: [
       { text: "Kaca", slot: 5 },
@@ -126,64 +122,63 @@ const questionBank = [
 
   // ---------- Question 002 ----------
   {
-    question: "Hewan berkaki 4",
+    question: "Alasan seorang Siswa/i dihukum",
     answers: [
-      { text: "Kucing", points: 42 },
-      { text: "Sapi", points: 27 },
-      { text: "Kuda", points: 7 },
-      { text: "Domba", points: 7 },
-      { text: "Kambing", points: 6 },
-      { text: "Rusa", points: 6 },
-      { text: "Gajah", points: 5 }
-    ],
-    alternativeAnswers: [
-      { text: "Burung", slot: 7},
-      { text: "Burung unta", slot: 6 },
-      { text: "Angsa", slot: 5 }
-    ]
-  },
-
-  // ---------- Question 003 ----------
-  {
-    question: "Barang apa yg sering di bawa ke sekolah",
-    answers: [
-      { text: "Buku", points: 50 },
-      { text: "Tas", points: 43 },
-      { text: "Pulpen", points: 10 },
-      { text: "Laptop", points: 6 },
-      { text: "Pensil", points: 4 },
-      { text: "Alat tulis", points: 4 },
-      { text: "Penghapus", points: 3 }
+      { text: "Melanggar aturan", points: 42 },
+      { text: "Terlambat", points: 27 },
+      { text: "Tidak mengerjakan tugas", points: 7 },
+      { text: "Mencontek", points: 7 },
+      { text: "Ribut di kelas", points: 6 },
+      { text: "Mengenakan make up", points: 6 },
+      { text: "Atribut tidak lengkap", points: 5 }
     ],
     alternativeAnswers: []
   },
 
+  // ---------- Question 003 ----------
+  {
+    question: "Orang kaya terlihat dari apanya",
+    answers: [
+      { text: "Pakaiannya", points: 50 },
+      { text: "Uang", points: 43 },
+      { text: "Penampilannya", points: 10 },
+      { text: "Perilaku", points: 6 },
+      { text: "Properti", points: 4 },
+      { text: "Merek HP", points: 4 },
+      { text: "Kebiasaan", points: 3 }
+    ],
+    alternativeAnswers: [
+      { text: "Wibawa", slot: 7 },
+      { text: "Aura", slot: 6 }
+    ]
+  },
+
   // ---------- Question 004 ----------
   {
-    question: "Wahana apa yang kemungkinan ada di pasar malam (korsel)",
+    question: "Apa yang biasanya dilakukan saat bertemu mantan?",
     answers: [
-      { text: "Kora- kora", points: 46 },
-      { text: "Bianglala", points: 31 },
-      { text: "Ombak banyu", points: 11 },
-      { text: "Kincir angin", points: 8 },
-      { text: "Komedi putar", points: 4 },
-      { text: "Rumah hantu", points: 4 },
-      { text: "Tong setan", points: 3 }
+      { text: "Pura-pura gak liat", points: 46 },
+      { text: "Buang muka", points: 31 },
+      { text: "Cuek", points: 11 },
+      { text: "Jutek", points: 8 },
+      { text: "Kabur", points: 4 },
+      { text: "Tanya kabar", points: 4 },
+      { text: "Biasa aja", points: 3 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 005 ----------
   {
-    question: "Makanan apa yang paling enak dimakan di saat hujan",
+    question: "Apa yang biasanya orang lakukan saat dapat uang kaget?",
     answers: [
-      { text: "Mie", points: 65 },
-      { text: "Bakso", points: 24 },
-      { text: "Seblak", points: 13 },
-      { text: "Cuangki", points: 3 },
-      { text: "Soto", points: 2 },
-      { text: "Energen", points: 1 },
-      { text: "Cofee hangat", points: 1 }
+      { text: "Belanja", points: 65 },
+      { text: "Foya-foya", points: 24 },
+      { text: "Kaget", points: 13 },
+      { text: "Bersujud", points: 3 },
+      { text: "Bahagia", points: 2 },
+      { text: "Menabung", points: 1 },
+      { text: "Investasi", points: 1 }
     ],
     alternativeAnswers: []
   },
@@ -220,105 +215,112 @@ const questionBank = [
 
   // ---------- Question 008 ----------
   {
-    question: "Tren tiktok saat ini",
+    question: "Bagaimana cara mencegah banjir?",
     answers: [
-      { text: "Dance Brazil", points: 17 },
-      { text: "Velocity", points: 9 },
-      { text: "Dudut", points: 7 },
-      { text: "Wearing vs styling", points: 5 },
-      { text: "Hihu", points: 5 },
-      { text: "Kau goreskan luka", points: 3 },
-      { text: "Boom clap", points: 3 }
+      { text: "Buang sampah pada tempatnya", points: 17 },
+      { text: "Saluran air irigasi", points: 9 },
+      { text: "Reboisasi", points: 7 },
+      { text: "Menjaga kebersihan", points: 5 },
+      { text: "Tidak menggunduli hutan", points: 5 },
+      { text: "Buat rumah di daratan tinggi", points: 3 },
+      { text: "Bersihkan got", points: 3 }
     ],
-    alternativeAnswers: []
+    alternativeAnswers: [
+      { text: "membersihkan got", slot: 7 }
+    ]
   },
 
   // ---------- Question 009 ----------
   {
-    question: "Minuman apa yang paling digemari remaja",
+    question: "Apa yang sering dibicarakan bapak-bapak saat nongkrong?",
     answers: [
-      { text: "Matcha", points: 66 },
-      { text: "Cofee", points: 19 },
-      { text: "Power f", points: 4 },
-      { text: "Air putih", points: 3 },
-      { text: "Boba", points: 2 },
-      { text: "Esteh", points: 2 },
-      { text: "Cola-cola", points: 0 }
+      { text: "Bola", points: 66 },
+      { text: "Pekerjaan", points: 19 },
+      { text: "Hobi", points: 4 },
+      { text: "Keluarga", points: 3 },
+      { text: "Pengalaman", points: 2 },
+      { text: "Politik", points: 2 },
+      { text: "Jokes", points: 0 }
     ],
-    alternativeAnswers: []
+    alternativeAnswers: [
+      { text: "Sepak bola", slot: 1 },
+      { text: "Bisnis", slot: 2 }
+    ]
   },
 
   // ---------- Question 010 ----------
   {
-    question: "Apa saja breakfast orang Indonesia",
+    question: "Apa definisi jamet?",
     answers: [
-      { text: "Nasi", points: 69 },
-      { text: "Bubur", points: 26 },
-      { text: "Roti", points: 8 },
-      { text: "Gorengan", points: 6 },
-      { text: "Telur", points: 5 },
-      { text: "Susu", points: 2 },
-      { text: "Lontong", points: 1 }
+      { text: "Jawa mental", points: 69 },
+      { text: "Norak", points: 26 },
+      { text: "Nyentrik", points: 8 },
+      { text: "Alay", points: 6 },
+      { text: "Ketinggalan zaman", points: 5 },
+      { text: "Kampung", points: 2 },
+      { text: "Lebay", points: 1 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 011 ----------
   {
-    question: "Apa yang sering siswa/i lakukan saat jam kosong",
+    question: "Hewan apa yang sering ada di sekolah?",
     answers: [
-      { text: "Bermain", points: 40 },
-      { text: "Tidur", points: 39 },
-      { text: "Jajan", points: 25 },
-      { text: "Gosip", points: 15 },
-      { text: "Ngerjain tugas", points: 5 },
-      { text: "Nonton/Scroll", points: 4 },
-      { text: "Baca buku", points: 1 }
+      { text: "Kucing", points: 40 },
+      { text: "Lalat", points: 39 },
+      { text: "Burung", points: 25 },
+      { text: "Semut", points: 15 },
+      { text: "Cicak", points: 5 },
+      { text: "Kupu-kupu", points: 4 },
+      { text: "Laba-laba", points: 1 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 012 ----------
   {
-    question: "Bagaimana Cara membujuk pacar yang marah",
+    question: "Apa yang sering dilakukan saat sakit?",
     answers: [
-      { text: "Kasih makanan", points: 30 },
-      { text: "Kasih hadia", points: 17 },
-      { text: "Minta maaf", points: 13 },
-      { text: "Beri bunga", points: 6 },
-      { text: "Kasih duit", points: 4 },
-      { text: "Menenangkan emosi", points: 3 },
-      { text: "Long text", points: 2 }
+      { text: "Tidur", points: 30 },
+      { text: "Minum obat", points: 17 },
+      { text: "Istirahat", points: 13 },
+      { text: "Makan banyak", points: 6 },
+      { text: "Berdoa", points: 4 },
+      { text: "Pergi ke dokter", points: 3 },
+      { text: "Merenung", points: 2 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 013 ----------
   {
-    question: "Pelajaran apa yang tidak digemari siswa",
+    question: "Negara apa saja yang ada di Asia Tenggara?",
     answers: [
-      { text: "Matematika", points: 67 },
-      { text: "Kimia", points: 15 },
-      { text: "Fisika", points: 13 },
-      { text: "Bahasa inggris", points: 5 },
-      { text: "Geografi", points: 2 },
-      { text: "Olahraga", points: 1 },
-      { text: "Pkwu", points: 1 }
+      { text: "Indonesia", points: 67 },
+      { text: "Malaysia", points: 15 },
+      { text: "Singapura", points: 13 },
+      { text: "Brunei darussalam", points: 5 },
+      { text: "Thailand", points: 2 },
+      { text: "Filipina", points: 1 },
+      { text: "Laos", points: 1 }
     ],
-    alternativeAnswers: []
+    alternativeAnswers: [
+      { text: "Timor leste", slot: 7 }
+    ]
   },
 
   // ---------- Question 014 ----------
   {
-    question: "Apa yang bikin orang sering susah tidur",
+    question: "Hari apa yang paling ditunggu?",
     answers: [
-      { text: "Overthinking/banyak pikiran", points: 41 },
-      { text: "Main hp", points: 23 },
-      { text: "Minum cofee/kafein", points: 14 },
-      { text: "Berisik", points: 4 },
-      { text: "Stres", points: 3 },
-      { text: "Gelisah/gak enak hati", points: 3 },
-      { text: "Gak ngantuk", points: 2 }
+      { text: "Sabtu", points: 41 },
+      { text: "Minggu", points: 23 },
+      { text: "Jumat", points: 14 },
+      { text: "Lebaran", points: 4 },
+      { text: "Ulang tahun", points: 3 },
+      { text: "Gajian", points: 3 },
+      { text: "Rabu", points: 2 }
     ],
     alternativeAnswers: []
   },
@@ -340,90 +342,90 @@ const questionBank = [
 
   // ---------- Question 016 ----------
   {
-    question: "Kalau punya kekuatan super, mau punya kekuatan apa",
+    question: "Barang apa yang sering di razia saat di sekolah?",
     answers: [
-      { text: "Teleportasi", points: 25 },
-      { text: "Terbang", points: 17 },
-      { text: "Baca pikiran/teleportasi", points: 12 },
-      { text: "Menghilang", points: 11 },
-      { text: "Waktu ( memutar/ mengendalikan waktu/ time travel)", points: 8 },
-      { text: "Menggandakan/ menciptakan uang", points: 6 },
-      { text: "Membelah diri", points: 3 }
+      { text: "Make up", points: 25 },
+      { text: "Lipstick", points: 17 },
+      { text: "Rokok", points: 12 },
+      { text: "Sepatu", points: 11 },
+      { text: "Atribut", points: 8 },
+      { text: "Sendal", points: 6 },
+      { text: "Kartu remi", points: 3 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 017 ----------
   {
-    question: "Profesi apa yang dianggap paling keren?",
+    question: "Hewan apa yang sering dijadikan hewan peliharaan?",
     answers: [
-      { text: "Dokter", points: 25 },
-      { text: "CEO", points: 13 },
-      { text: "Pilot", points: 8 },
-      { text: "Tentara", points: 8 },
-      { text: "Guru", points: 7 },
-      { text: "Presiden", points: 4 },
-      { text: "Content creator", points: 3 }
+      { text: "Kucing", points: 25 },
+      { text: "Anjing", points: 13 },
+      { text: "Ayam", points: 8 },
+      { text: "Burung", points: 8 },
+      { text: "Kelinci", points: 7 },
+      { text: "Hamster", points: 4 },
+      { text: "Ikan", points: 3 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 018 ----------
   {
-    question: "Apa film horor Indonesia yang disutradarai oleh Joko Anwar?",
+    question: "Hal apa yang sering ada di dalam kulkas?",
     answers: [
-      { text: "Pengabdian setan", points: 64 },
-      { text: "Ghost in the cell", points: 10 },
-      { text: "Siksa kubur", points: 8 },
-      { text: "Perempuan tanah jahanam", points: 5 },
-      { text: "Pintu terlarang", points: 4 },
-      { text: "Modus anomali/ ritual", points: 3 },
-      { text: "Kala/ dead time", points: 2 }
+      { text: "Es batu", points: 64 },
+      { text: "Es krim", points: 10 },
+      { text: "Telur", points: 8 },
+      { text: "Air", points: 5 },
+      { text: "Buah-buahan", points: 4 },
+      { text: "Sayuran", points: 3 },
+      { text: "Makanan sisa", points: 2 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 019 ----------
   {
-    question: "Apa jurus ibu² saat mengomel (marah)",
+    question: "Apa yang sering dimakan orang saat diet?",
     answers: [
-      { text: "Mengomel", points: 17 },
-      { text: "Membandingkan dengan anak tetangga", points: 14 },
-      { text: "Mengungkit kesalahan", points: 13 },
-      { text: "Bawa sapu", points: 9 },
-      { text: "Melotot / menatap tajam", points: 9 },
-      { text: "Menyalahkan hp", points: 8 },
-      { text: "Nada bicara naik", points: 4 }
+      { text: "Buah", points: 17 },
+      { text: "Sayur", points: 14 },
+      { text: "Salad", points: 13 },
+      { text: "Telur rebus", points: 9 },
+      { text: "Dada ayam", points: 9 },
+      { text: "Kentang", points: 8 },
+      { text: "Labu siam", points: 4 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 020 ----------
   {
-    question: "Apa yang paling sering bisa bikin orang  ketawa",
+    question: "Apa yang sering bikin orang Bete?",
     answers: [
-      { text: "Jokes/lawakan", points: 49 },
-      { text: "Teman", points: 18 },
-      { text: ". Tingkah konyol", points: 15 },
-      { text: "Kejadian lucu", points: 11 },
-      { text: "Video lucu", points: 5 },
-      { text: "Meme", points: 3 },
-      { text: "Di gelitik", points: 2 }
+      { text: "Diusilin", points: 49 },
+      { text: "Dijadikan bahan bercanda", points: 18 },
+      { text: "Gaada uang", points: 15 },
+      { text: "Menunggu lama", points: 11 },
+      { text: "Tidak disengaja", points: 5 },
+      { text: "Panas", points: 3 },
+      { text: "Gaada sinyal", points: 2 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Question 021 ----------
   {
-    question: "Makanan apa yang identik dengan anak kos?",
+    question: "Bagaimana cara siswa/i berangkat ke sekolah?",
     answers: [
-      { text: "Mie instan", points: 95 },
-      { text: "Telur", points: 11 },
-      { text: "Ayam geprek", points: 3 },
-      { text: "Nasi Padang", points: 3 },
-      { text: "Nasi goreng", points: 2 },
-      { text: "Tahu", points: 2 },
-      { text: "Tempe", points: 2 }
+      { text: "Naik motor", points: 95 },
+      { text: "Naik angkot", points: 11 },
+      { text: "Naik mobil", points: 3 },
+      { text: "Jalan kaki", points: 3 },
+      { text: "Naik elf", points: 2 },
+      { text: "Naik sepeda", points: 2 },
+      { text: "Beca", points: 2 }
     ],
     alternativeAnswers: []
   },
@@ -1778,69 +1780,588 @@ const bonusQuestions = [
 
   // ---------- Bonus 1 ----------
   {
-    question: "Sebutkan makanan yang berbahan dasar mie?",
+    question: "Sebutkan alasan seseorang ngartis di WhatsApp?",
     answers: [
-      { text: "Mie goreng", points: 30 },
-      { text: "Mie ayam", points: 25 },
-      { text: "Mie tek-tek", points: 20 },
-      { text: "Mie lidi", points: 15 },
-      { text: "Martabak mie", points: 10 }
+      { text: "Malas membalas chat", points: 30 },
+      { text: "Sedang sibuk", points: 25 },
+      { text: "Tidak tertarik dengan pembahasan", points: 20 },
+      { text: "Sedang ada masalah", points: 15 },
+      { text: "Terlalu banyak notifikasi", points: 10 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Bonus 2 ----------
   {
-    question: "Gerakan apa yang dilakukan atlet saat menang medali?",
+    question: "Sebutkan hal yang membuat seseorang langsung panik ketika HP nya tertinggal di rumah?",
     answers: [
-      { text: "Mengangkat tangan", points: 30 },
-      { text: "Lompat", points: 25 },
-      { text: "Tersenyum", points: 20 },
-      { text: "Menggigit medali", points: 15 },
-      { text: "Melambaikan nama", points: 10 }
+      { text: "Takut dibuka", points: 30 },
+      { text: "Takut hilang", points: 25 },
+      { text: "Takut jatuh", points: 20 },
+      { text: "Takut ada yang menghubungi", points: 15 },
+      { text: "Takut tertinggal info penting", points: 10 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Bonus 3 ----------
   {
-    question: "Hewan berkaki dua adalah?",
+    question: "Alasan seseorang menghapus pesan setelah mengirimkannya?",
     answers: [
-      { text: "Ayam", points: 30 },
-      { text: "Burung", points: 25 },
-      { text: "Bebek", points: 20 },
-      { text: "Penguin", points: 15 },
-      { text: "Burung Unta", points: 10 }
+      { text: "Lama dibales", points: 30 },
+      { text: "Typo", points: 25 },
+      { text: "Ragu", points: 20 },
+      { text: "Salah orang", points: 15 },
+      { text: "Salah kirim", points: 10 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Bonus 4 ----------
   {
-    question: "Sebutkan alasan seseorang tidak masuk sekolah?",
+    question: "Sebutkan hal yang paling sering membuat seseorang gagal fokus ketika belajar online?",
     answers: [
-      { text: "Sakit", points: 30 },
-      { text: "Urusan keluarga", points: 25 },
-      { text: "Izin", points: 20 },
-      { text: "Kesiangan", points: 15 },
-      { text: "Pergi keluar kota", points: 10 }
+      { text: "Bosan", points: 30 },
+      { text: "Lama", points: 25 },
+      { text: "Liatin wajah temen", points: 20 },
+      { text: "Berisik", points: 15 },
+      { text: "Ngantuk", points: 10 }
     ],
     alternativeAnswers: []
   },
 
   // ---------- Bonus 5 ----------
   {
-    question: "Sebutkan buah yang sering dijadikan jus?",
+    question: "Sebutkan alasan seseorang tiba-tiba mengubah foto profil medsosnya?",
     answers: [
-      { text: "Alpukat", points: 30 },
-      { text: "Mangga", points: 25 },
-      { text: "Jeruk", points: 20 },
-      { text: "Jambu", points: 15 },
-      { text: "Nanas", points: 10 }
+      { text: "Ingin terlihat menarik", points: 30 },
+      { text: "Galau", points: 25 },
+      { text: "Ikut trend", points: 20 },
+      { text: "Fomo", points: 15 },
+      { text: "Bosan", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 6 ----------
+  {
+    question: "Sebutkan alasan ketika seseorang bikin long-text tapi cuma dijawab singkat?",
+    answers: [
+      { text: "Takut salah ngomong", points: 30 },
+      { text: "Malas", points: 25 },
+      { text: "Merasa tidak dipahami", points: 20 },
+      { text: "Tidak ingin memperpanjang", points: 15 },
+      { text: "gak mood", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 7 ----------
+  {
+    question: "Sebutkan alat tulis yang ada di tas sekolah?",
+    answers: [
+      { text: "Pulpen", points: 30 },
+      { text: "Pensil", points: 25 },
+      { text: "Penghapus", points: 20 },
+      { text: "Penggaris", points: 15 },
+      { text: "Spidol", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 8 ----------
+  {
+    question: "Sebutkan mata pelajaran di sekolah?",
+    answers: [
+      { text: "Matematika", points: 30 },
+      { text: "Bahasa Indonesia", points: 25 },
+      { text: "Bahasa Inggris", points: 20 },
+      { text: "Olahraga", points: 15 },
+      { text: "Seni Budaya", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 9 ----------
+  {
+    question: "Sebutkan hari libur nasional di Indonesia?",
+    answers: [
+      { text: "Hari Kemerdekaan", points: 30 },
+      { text: "Idul Fitri", points: 25 },
+      { text: "Natal", points: 20 },
+      { text: "Tahun Baru", points: 15 },
+      { text: "Hari Buruh", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 10 ----------
+  {
+    question: "Sebutkan alat transportasi umum?",
+    answers: [
+      { text: "Bus", points: 30 },
+      { text: "Angkot", points: 25 },
+      { text: "Kereta api", points: 20 },
+      { text: "Pesawat", points: 15 },
+      { text: "Ojek", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 11 ----------
+  {
+    question: "Sebutkan makanan yang dijual di kantin sekolah?",
+    answers: [
+      { text: "Bakso", points: 30 },
+      { text: "Gorengan", points: 25 },
+      { text: "Mie ayam", points: 20 },
+      { text: "Batagor", points: 15 },
+      { text: "Nasi goreng", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 12 ----------
+  {
+    question: "Sebutkan minuman dingin favorit pelajar?",
+    answers: [
+      { text: "Es teh", points: 30 },
+      { text: "Es jeruk", points: 25 },
+      { text: "Boba", points: 20 },
+      { text: "Es kopi", points: 15 },
+      { text: "Jus alpukat", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 13 ----------
+  {
+    question: "Sebutkan aplikasi media sosial yang populer?",
+    answers: [
+      { text: "Instagram", points: 30 },
+      { text: "TikTok", points: 25 },
+      { text: "WhatsApp", points: 20 },
+      { text: "YouTube", points: 15 },
+      { text: "Facebook", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 14 ----------
+  {
+    question: "Sebutkan hewan peliharaan yang umum di rumah?",
+    answers: [
+      { text: "Kucing", points: 30 },
+      { text: "Anjing", points: 25 },
+      { text: "Ikan", points: 20 },
+      { text: "Burung", points: 15 },
+      { text: "Kelinci", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 15 ----------
+  {
+    question: "Sebutkan alat musik tradisional Indonesia?",
+    answers: [
+      { text: "Angklung", points: 30 },
+      { text: "Gamelan", points: 25 },
+      { text: "Sasando", points: 20 },
+      { text: "Kolintang", points: 15 },
+      { text: "Gendang", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 16 ----------
+  {
+    question: "Sebutkan olahraga yang menggunakan bola?",
+    answers: [
+      { text: "Sepak bola", points: 30 },
+      { text: "Basket", points: 25 },
+      { text: "Voli", points: 20 },
+      { text: "Futsal", points: 15 },
+      { text: "Tenis", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 17 ----------
+  {
+    question: "Sebutkan benda yang ada di dalam kelas?",
+    answers: [
+      { text: "Meja", points: 30 },
+      { text: "Kursi", points: 25 },
+      { text: "Papan tulis", points: 20 },
+      { text: "Spidol", points: 15 },
+      { text: "Lemari", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 18 ----------
+  {
+    question: "Sebutkan pulau besar di Indonesia?",
+    answers: [
+      { text: "Jawa", points: 30 },
+      { text: "Sumatra", points: 25 },
+      { text: "Kalimantan", points: 20 },
+      { text: "Sulawesi", points: 15 },
+      { text: "Papua", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 19 ----------
+  {
+    question: "Sebutkan hewan yang hidup di laut?",
+    answers: [
+      { text: "Ikan", points: 30 },
+      { text: "Hiu", points: 25 },
+      { text: "Paus", points: 20 },
+      { text: "Penyu", points: 15 },
+      { text: "Ubur-ubur", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 20 ----------
+  {
+    question: "Sebutkan sayuran yang berwarna hijau?",
+    answers: [
+      { text: "Bayam", points: 30 },
+      { text: "Kangkung", points: 25 },
+      { text: "Brokoli", points: 20 },
+      { text: "Sawi", points: 15 },
+      { text: "Kacang panjang", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 21 ----------
+  {
+    question: "Sebutkan benda yang dipakai saat hujan?",
+    answers: [
+      { text: "Payung", points: 30 },
+      { text: "Jas hujan", points: 25 },
+      { text: "Jaket", points: 20 },
+      { text: "Sepatu bot", points: 15 },
+      { text: "Topi", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 22 ----------
+  {
+    question: "Sebutkan makanan khas Indonesia?",
+    answers: [
+      { text: "Nasi goreng", points: 30 },
+      { text: "Rendang", points: 25 },
+      { text: "Sate", points: 20 },
+      { text: "Gado-gado", points: 15 },
+      { text: "Soto", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 23 ----------
+  {
+    question: "Sebutkan benda yang ada di dapur?",
+    answers: [
+      { text: "Kompor", points: 30 },
+      { text: "Panci", points: 25 },
+      { text: "Wajan", points: 20 },
+      { text: "Pisau", points: 15 },
+      { text: "Sendok", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 24 ----------
+  {
+    question: "Sebutkan negara tetangga Indonesia?",
+    answers: [
+      { text: "Malaysia", points: 30 },
+      { text: "Singapura", points: 25 },
+      { text: "Australia", points: 20 },
+      { text: "Filipina", points: 15 },
+      { text: "Timor Leste", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 25 ----------
+  {
+    question: "Sebutkan benda yang berbentuk bulat?",
+    answers: [
+      { text: "Bola", points: 30 },
+      { text: "Roda", points: 25 },
+      { text: "Koin", points: 20 },
+      { text: "Piring", points: 15 },
+      { text: "Jam dinding", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 26 ----------
+  {
+    question: "Sebutkan buah yang berkulit tebal?",
+    answers: [
+      { text: "Durian", points: 30 },
+      { text: "Semangka", points: 25 },
+      { text: "Nanas", points: 20 },
+      { text: "Kelapa", points: 15 },
+      { text: "Jeruk bali", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 27 ----------
+  {
+    question: "Sebutkan hewan yang bisa terbang?",
+    answers: [
+      { text: "Burung", points: 30 },
+      { text: "Kelelawar", points: 25 },
+      { text: "Lebah", points: 20 },
+      { text: "Kupu-kupu", points: 15 },
+      { text: "Capung", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 28 ----------
+  {
+    question: "Sebutkan tenaga kesehatan di rumah sakit?",
+    answers: [
+      { text: "Dokter", points: 30 },
+      { text: "Perawat", points: 25 },
+      { text: "Apoteker", points: 20 },
+      { text: "Bidan", points: 15 },
+      { text: "Ahli gizi", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 29 ----------
+  {
+    question: "Sebutkan permainan tradisional Indonesia?",
+    answers: [
+      { text: "Petak umpet", points: 30 },
+      { text: "Congklak", points: 25 },
+      { text: "Engklek", points: 20 },
+      { text: "Gobak sodor", points: 15 },
+      { text: "Lompat tali", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 30 ----------
+  {
+    question: "Sebutkan gadget yang dimiliki pelajar?",
+    answers: [
+      { text: "Handphone", points: 30 },
+      { text: "Laptop", points: 25 },
+      { text: "Earphone", points: 20 },
+      { text: "Tablet", points: 15 },
+      { text: "Jam tangan pintar", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 31 ----------
+  {
+    question: "Sebutkan makanan gorengan yang bahannya sederhana?",
+    answers: [
+      { text: "Tahu", points: 30 },
+      { text: "Tempe", points: 25 },
+      { text: "Pisang", points: 20 },
+      { text: "Ubi", points: 15 },
+      { text: "Singkong", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 32 ----------
+  {
+    question: "Sebutkan bagian tubuh yang jumlahnya dua?",
+    answers: [
+      { text: "Mata", points: 30 },
+      { text: "Telinga", points: 25 },
+      { text: "Tangan", points: 20 },
+      { text: "Kaki", points: 15 },
+      { text: "Ginjal", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 33 ----------
+  {
+    question: "Sebutkan kegiatan ekstrakurikuler di sekolah?",
+    answers: [
+      { text: "Pramuka", points: 30 },
+      { text: "Paskibra", points: 25 },
+      { text: "PMR", points: 20 },
+      { text: "Basket", points: 15 },
+      { text: "Futsal", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 34 ----------
+  {
+    question: "Sebutkan bunga yang dikenal di Indonesia?",
+    answers: [
+      { text: "Mawar", points: 30 },
+      { text: "Melati", points: 25 },
+      { text: "Anggrek", points: 20 },
+      { text: "Bunga matahari", points: 15 },
+      { text: "Kamboja", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 35 ----------
+  {
+    question: "Sebutkan benda yang sering hilang?",
+    answers: [
+      { text: "Pulpen", points: 30 },
+      { text: "Kunci", points: 25 },
+      { text: "Handphone", points: 20 },
+      { text: "Dompet", points: 15 },
+      { text: "Kaus kaki", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 36 ----------
+  {
+    question: "Sebutkan kegiatan saat libur sekolah?",
+    answers: [
+      { text: "Jalan-jalan", points: 30 },
+      { text: "Tidur", points: 25 },
+      { text: "Main game", points: 20 },
+      { text: "Berenang", points: 15 },
+      { text: "Nonton film", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 37 ----------
+  {
+    question: "Sebutkan tempat wisata alam?",
+    answers: [
+      { text: "Pantai", points: 30 },
+      { text: "Gunung", points: 25 },
+      { text: "Air terjun", points: 20 },
+      { text: "Danau", points: 15 },
+      { text: "Hutan", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 38 ----------
+  {
+    question: "Sebutkan jajanan yang rasanya pedas?",
+    answers: [
+      { text: "Seblak", points: 30 },
+      { text: "Mie pedas", points: 25 },
+      { text: "Basreng", points: 20 },
+      { text: "Keripik pedas", points: 15 },
+      { text: "Rujak", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 39 ----------
+  {
+    question: "Sebutkan hewan berkaki empat?",
+    answers: [
+      { text: "Kucing", points: 30 },
+      { text: "Sapi", points: 25 },
+      { text: "Kambing", points: 20 },
+      { text: "Kuda", points: 15 },
+      { text: "Anjing", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 40 ----------
+  {
+    question: "Sebutkan benda yang ada di kamar mandi?",
+    answers: [
+      { text: "Sabun", points: 30 },
+      { text: "Gayung", points: 25 },
+      { text: "Sikat gigi", points: 20 },
+      { text: "Handuk", points: 15 },
+      { text: "Shampo", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 41 ----------
+  {
+    question: "Sebutkan alat untuk mengukur?",
+    answers: [
+      { text: "Penggaris", points: 30 },
+      { text: "Meteran", points: 25 },
+      { text: "Timbangan", points: 20 },
+      { text: "Termometer", points: 15 },
+      { text: "Jangka sorong", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 42 ----------
+  {
+    question: "Sebutkan atribut seragam sekolah?",
+    answers: [
+      { text: "Dasi", points: 30 },
+      { text: "Topi", points: 25 },
+      { text: "Ikat pinggang", points: 20 },
+      { text: "Kaus kaki", points: 15 },
+      { text: "Sepatu", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 43 ----------
+  {
+    question: "Sebutkan pekerjaan yang memakai seragam?",
+    answers: [
+      { text: "Polisi", points: 30 },
+      { text: "Tentara", points: 25 },
+      { text: "Satpam", points: 20 },
+      { text: "Pilot", points: 15 },
+      { text: "Perawat", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 44 ----------
+  {
+    question: "Sebutkan benda yang menggunakan baterai?",
+    answers: [
+      { text: "Remote TV", points: 30 },
+      { text: "Jam dinding", points: 25 },
+      { text: "Senter", points: 20 },
+      { text: "Mainan", points: 15 },
+      { text: "Kalkulator", points: 10 }
+    ],
+    alternativeAnswers: []
+  },
+
+  // ---------- Bonus 45 ----------
+  {
+    question: "Sebutkan petugas dalam upacara bendera?",
+    answers: [
+      { text: "Pemimpin upacara", points: 30 },
+      { text: "Pembawa bendera", points: 25 },
+      { text: "Pembaca doa", points: 20 },
+      { text: "Dirigen", points: 15 },
+      { text: "Pembaca UUD 1945", points: 10 }
     ],
     alternativeAnswers: []
   }
-
 ];
 </script>
 
@@ -1958,6 +2479,14 @@ button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
 .bwin{text-align:center;font-size:clamp(24px,3.6vw,48px);font-weight:900;color:var(--gold);margin-top:10px}
 #bctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto;padding-top:8px}
 @media(max-width:800px){.bres{grid-template-columns:1fr}.brow{grid-template-columns:auto 1fr 90px}.brow input{grid-column:1/4}}
+.emg{background:#120000;border:2px dashed #ff4a4a;color:#ff7a7a;margin-left:24px}
+.ovl{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(0,0,20,.88)}.ovl.show{display:grid}
+.kotak{background:linear-gradient(#1536d6,#08136b);border:4px solid var(--gold);border-radius:18px;padding:18px 22px;width:min(560px,94vw);max-height:92vh;overflow:auto;text-align:center}
+.kotak.lebar{width:min(900px,96vw);text-align:left}.kotak h3{color:var(--gold);margin-bottom:8px}
+.kotak input,.kotak select,.kotak textarea{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:2px solid var(--gold);width:100%;min-width:0}
+#ditems{max-height:42vh;overflow:auto;margin:8px 0}.item{display:block;width:100%;text-align:left;background:#0d2aa8;margin-bottom:4px;font-weight:600}
+.drow{display:grid;grid-template-columns:24px 1fr 1fr 46px;gap:6px;align-items:center;margin:4px 0}.kotak label{display:block;margin:8px 0;font-weight:700}
+#dmsg{min-height:1.4em;color:#ffe58f;font-weight:700;margin:6px 0}.kotak label.dbtn{display:inline-block;width:auto}.dbtn{display:inline-block;padding:10px 14px;border-radius:8px;background:#2f55ff;font-weight:800;cursor:pointer}
 /* --- layar kemenangan --- */
 #modal{position:fixed;inset:0;background:rgba(0,0,20,.88);display:none;place-items:center;z-index:30;text-align:center}
 #modal.show{display:grid}
@@ -1990,7 +2519,18 @@ button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
   <label class="vol">🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></label>
   <button class="g" id="nx" onclick="berikutnya()">Soal Berikutnya</button>
   <button class="r" onclick="if(confirm('Ulangi game dari awal?'))mulai()">Reset Game</button>
+  <button onclick="bukaDev()">DEVELOPER</button>
+  <button class="emg" onclick="$('ekonfirm').classList.add('show')">EMERGENCY RESET</button>
 </div>
+<div id="ekonfirm" class="ovl"><div class="kotak"><h3>APAKAH KAMU YAKIN?</h3>
+  <p>Seluruh progress pertandingan dan riwayat soal yang sudah digunakan akan direset. Tindakan ini tidak dapat dibatalkan.</p><br>
+  <button onclick="$('ekonfirm').classList.remove('show')">BATAL</button> <button class="r" onclick="emergencyReset()">YA, RESET SEKARANG</button></div></div>
+<div id="dev" class="ovl"><div class="kotak lebar"><h3>DEVELOPER — Bank Soal</h3>
+  <div id="dlist"><select id="dkat" aria-label="Kategori bank" onchange="devDaftar()"><option value="q">Bank Soal Biasa</option><option value="b">Bank Soal Bonus</option></select>
+    <input id="dcari" placeholder="Cari nomor atau teks pertanyaan..." oninput="devDaftar()" style="margin-top:6px"><div id="ditems"></div>
+    <button onclick="devExport()">Export JSON</button> <label class="dbtn" style="margin:0">Import JSON<input type="file" id="dimp" accept=".json,application/json" hidden></label> <button onclick="tutupDev()">Tutup</button></div>
+  <div id="dedit" hidden><div id="dform"></div><br><button class="g" onclick="devSimpan()">Simpan Perubahan</button> <button onclick="devBatal()">Batalkan Perubahan</button> <button onclick="devKembali()">Kembali ke Daftar Soal</button></div>
+  <div id="dmsg" role="status"></div></div></div>
 <div id="bonus">
   <h2>BABAK 3 — BONUS</h2><div id="bsesi"></div>
   <div id="btimer">20</div><div id="bwaktu"></div>
@@ -2000,6 +2540,7 @@ button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
     <button class="g" id="btnLanjut" onclick="lanjutSesi()">Selesai Sesi ▶</button>
     <button class="y" id="btnHasil" onclick="selesai()" hidden>Hasil Pertandingan</button>
     <button onclick="kembaliBabak2()">← Kembali ke Babak 2</button>
+    <button class="emg" onclick="$('ekonfirm').classList.add('show')">EMERGENCY RESET</button>
   </div>
 </div>
 <div id="ov"><img src="assets/images/salah.png" alt="❌" onerror="this.replaceWith('❌')"></div>
@@ -2021,12 +2562,11 @@ questionBank.forEach((s, n) => {
 let URUTAN = [];
 // Soal yang sudah dipakai di pertandingan SELESAI disimpan di browser (localStorage) agar pertandingan baru tidak mengulang.
 const soalTerpakai = () => { try { return JSON.parse(localStorage.getItem('f100used') || '[]'); } catch(e){ return []; } };
-function catatTerpakai(){ catatBonusTerpakai(); try { localStorage.setItem('f100used', JSON.stringify([...new Set([...soalTerpakai(), ...URUTAN.map(x => x.n)])])); } catch(e){} }
+function catatTerpakai(){ try { localStorage.setItem('f100used', JSON.stringify([...new Set([...soalTerpakai(), ...URUTAN.map(x => x.n)])])); } catch(e){} }
 function susunUrutan(){
   const total = questionBank.length, perlu = PENGATURAN.babak.reduce((a,B) => a + B.soal.length, 0);
-  const kecuali = kecualiBank();
-  let dipakai = new Set([...soalTerpakai(), ...kecuali]);
-  if (total - dipakai.size < perlu){ dipakai = new Set(kecuali); try { localStorage.removeItem('f100used'); } catch(e){} }   // stok habis: putaran baru
+  let dipakai = new Set(soalTerpakai());
+  if (total - dipakai.size < perlu){ dipakai = new Set(); try { localStorage.removeItem('f100used'); } catch(e){} }   // stok habis: putaran baru
   URUTAN = [];
   PENGATURAN.babak.forEach((B, bi) => {
     let daftar = B.soal;                                     // soal pilihan di PENGATURAN dipakai bila belum terpakai
@@ -2165,8 +2705,65 @@ function selesai(){
   $('modal').classList.add('show'); suaraMenang(); mulaiFW();
 }
 function putusSeri(t){ $('mt').textContent = nama(t)+' LANJUT! (keputusan panitia)'; $('seriPilih').hidden = true; }
+/* ---- DEVELOPER MODE (hanya mengubah TEKS bank; poin & state game tidak disentuh) ---- */
+const BANKS = () => ({q: questionBank, b: bonusQuestions}), JML = {q: 7, b: 5};
+const ambilBank = () => { const f = bank => bank.map(x => ({question: x.question, answers: x.answers.map(a => ({text: a.text, keywords: a.keywords || '', points: a.points})), alternativeAnswers: (x.alternativeAnswers || []).map(a => ({text: a.text, slot: a.slot, keywords: a.keywords || ''}))}));
+  return {q: f(questionBank), b: f(bonusQuestions)}; };
+function validBank(d){
+  const ok = (arr, n, jml) => Array.isArray(arr) && arr.length === n && arr.every(x => x && typeof x.question === 'string' && x.question.trim()
+    && Array.isArray(x.answers) && x.answers.length === jml && x.answers.every(a => a && typeof a.text === 'string' && a.text.trim())
+    && Array.isArray(x.alternativeAnswers) && x.alternativeAnswers.every(a => a && typeof a.text === 'string' && a.text.trim() && Number.isInteger(a.slot) && a.slot >= 1 && a.slot <= jml));
+  return !!d && ok(d.q, questionBank.length, 7) && ok(d.b, bonusQuestions.length, 5);
+}
+function terapkanBank(d){   // ubah objek yang SAMA (URUTAN/SOAL_BONUS tetap valid); points tidak pernah ditimpa
+  [['q', questionBank], ['b', bonusQuestions]].forEach(([k, bank]) => d[k].forEach((x, i) => { const t = bank[i];
+    t.question = x.question.trim();
+    x.answers.forEach((a, j) => { t.answers[j].text = a.text.trim(); const kw = (a.keywords || '').trim(); if(kw) t.answers[j].keywords = kw; else delete t.answers[j].keywords; });
+    t.alternativeAnswers = x.alternativeAnswers.map(a => { const o = {text: a.text.trim(), slot: a.slot}; if((a.keywords || '').trim()) o.keywords = a.keywords.trim(); return o; }); }));
+  segarkanLayar();
+}
+function segarkanLayar(){   // hanya ganti TEKS di layar; tidak ada reset skor/strike/jawaban terbuka/timer
+  const u = URUTAN[no]; if(u){ $('q').textContent = u.s.question; u.s.answers.forEach((a, i) => { const e = document.querySelector('#a'+i+' .txt'); if(e) e.textContent = a.text; }); }
+  if(bn){ document.querySelectorAll('.bq').forEach((e, i) => { if(SOAL_BONUS[i]) e.textContent = SOAL_BONUS[i].question; }); if(bn.selesai) renderHasil(); }
+}
+let dEdit = null; const dPesan = t => { $('dmsg').textContent = t; };
+const bukaDev = () => { $('dev').classList.add('show'); devKembali(); };
+const tutupDev = () => $('dev').classList.remove('show');
+function devKembali(){ dEdit = null; $('dedit').hidden = true; $('dlist').hidden = false; dPesan(''); devDaftar(); }
+function devDaftar(){
+  const k = $('dkat').value, c = $('dcari').value.trim().toLowerCase();
+  $('ditems').innerHTML = BANKS()[k].map((x, i) => ({x, i})).filter(({x, i}) => !c || String(i+1) === c || x.question.toLowerCase().includes(c))
+    .map(({x, i}) => `<button class="item" onclick="devBuka('${k}',${i})">${i+1}. ${esc(x.question)}</button>`).join('') || 'Tidak ada hasil.';
+}
+function devBuka(k, i){
+  dEdit = {k, i}; const x = BANKS()[k][i]; $('dlist').hidden = true; $('dedit').hidden = false; dPesan('');
+  $('dform').innerHTML = `<b>${k === 'q' ? 'Soal Biasa' : 'Soal Bonus'} #${i+1}</b><label>Pertanyaan<textarea id="dq" rows="2">${esc(x.question)}</textarea></label>`
+    + x.answers.map((a, j) => `<div class="drow"><span>${j+1}</span><input id="dt${j}" value="${esc(a.text)}" aria-label="Jawaban ${j+1}"><input id="dk${j}" value="${esc(a.keywords || '')}" placeholder="kata kunci (pisah koma)"><b title="poin tidak bisa diubah">${a.points}</b></div>`).join('')
+    + `<label>Jawaban alternatif (satu per baris: teks | slot 1-${JML[k]} | kata kunci opsional)<textarea id="dalt" rows="4">${esc((x.alternativeAnswers || []).map(a => [a.text, a.slot, a.keywords || ''].join(' | ').replace(/ \| $/, '')).join('\n'))}</textarea></label>`;
+}
+const devBatal = () => dEdit && devBuka(dEdit.k, dEdit.i);
+function devSimpan(){
+  if(!dEdit) return; const {k, i} = dEdit, x = BANKS()[k][i], d = ambilBank(), t = d[k][i];
+  t.question = $('dq').value; t.answers.forEach((a, j) => { a.text = $('dt'+j).value; a.keywords = $('dk'+j).value; });
+  t.alternativeAnswers = $('dalt').value.split('\n').filter(l => l.trim()).map(l => { const p = l.split('|').map(v => v.trim()); return {text: p[0], slot: +p[1], keywords: p[2] || ''}; });
+  if(!validBank(d)) return dPesan(`Tidak valid: teks tidak boleh kosong dan slot alternatif harus angka 1-${JML[k]}. Tidak ada yang disimpan.`);
+  terapkanBank(d); tulisJ('f100bank', ambilBank()); dPesan('Tersimpan. Progress game tidak berubah.');
+}
+function devExport(){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(ambilBank(), null, 2)], {type: 'application/json'}));
+  a.download = 'bank-soal-family100.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+$('dimp').addEventListener('change', e => { const f = e.target.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => { try { const d = JSON.parse(r.result); if(!validBank(d)) throw 0; terapkanBank(d); tulisJ('f100bank', ambilBank()); devDaftar(); dPesan('Import berhasil.'); }
+    catch(x){ dPesan(`File tidak valid (harus ${questionBank.length} soal biasa x 7 jawaban dan ${bonusQuestions.length} soal Bonus x 5 jawaban). Tidak ada yang diubah.`); } e.target.value = ''; };
+  r.readAsText(f); });
+/* ---- EMERGENCY RESET: hapus HANYA key progress; bank, f100bank, f100vol, pengaturan tetap ---- */
+function emergencyReset(){
+  clearInterval(bTimer); bTimer = null; clearTimeout(salah.t); $('ov').classList.remove('show');
+  ['f100used', 'f100bonusused', 'f100bonusset'].forEach(hapusKey);
+  [0,1].forEach(t => $('t'+t).querySelector('h2').textContent = PENGATURAN.tim[t]);
+  $('ekonfirm').classList.remove('show'); tutupDev(); tutupModal(); mulai();   // mulai(): set Bonus baru, soal biasa mulai dari awal
+}
 function pertandinganBaru(){                      // reset semua state pertandingan; bank soal & pengaturan tetap
-  catatTerpakai();
+  catatTerpakai(); bonusSetBaru();   // set Bonus baru HANYA dipilih di sini (dan Emergency Reset)
   [0,1].forEach(t => { const v = prompt(`Nama Tim ${t+1} untuk pertandingan baru:`, PENGATURAN.tim[t]);
     $('t'+t).querySelector('h2').textContent = (v && v.trim()) || PENGATURAN.tim[t]; });
   mulai();                                         // juga menutup modal, bonus, timer, skor, strike, curi
@@ -2174,26 +2771,23 @@ function pertandinganBaru(){                      // reset semua state pertandin
 /* ---- BABAK 3: BONUS ---- */
 const BON = PENGATURAN.bonus;
 let bn = null, bTimer = null, SOAL_BONUS = [];
-// Pool Bonus = bonusQuestions + soal pinjaman dari questionBank (5 jawaban teratas, poin disamakan skala Bonus)
-const POOL_BONUS = [
-  ...bonusQuestions.map((q,i) => ({key: 'b'+(i+1), ...q})),
-  ...BON.pinjamDariBank.filter(n => questionBank[n-1]).map(n => { const q = questionBank[n-1];
-    return {key: 'q'+n, question: q.question,
-      answers: q.answers.slice(0,5).map((a,k) => ({...a, points: BON.skalaPoinPinjaman[k]})),
-      alternativeAnswers: (q.alternativeAnswers || []).filter(a => a.slot <= 5)}; })
-];
-const bonusTerpakai = () => { try { return JSON.parse(localStorage.getItem('f100bonusused') || '[]'); } catch(e){ return []; } };
-function catatBonusTerpakai(){ try { localStorage.setItem('f100bonusused', JSON.stringify([...new Set([...bonusTerpakai(), ...SOAL_BONUS.map(q => q.key)])])); } catch(e){} }
-function susunBonus(){      // 5 soal Bonus yang belum terpakai; stok habis = putaran baru
-  const dipakai = new Set(bonusTerpakai()); let sisa = POOL_BONUS.filter(q => !dipakai.has(q.key));
-  if (sisa.length < BON.jumlahSoal){ try { localStorage.removeItem('f100bonusused'); } catch(e){} sisa = POOL_BONUS; }
-  if (POOL_BONUS.length < BON.jumlahSoal) console.warn(`Pool Bonus hanya ${POOL_BONUS.length} soal`);
-  SOAL_BONUS = sisa.slice(0, BON.jumlahSoal);
+const bacaJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } };
+const tulisJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const hapusKey = k => { try { localStorage.removeItem(k); } catch(e){} };
+// Kunci penyimpanan: f100used (soal biasa), f100bonusused (riwayat Bonus), f100bonusset (set Bonus pertandingan ini),
+// f100bank (hasil edit Developer Mode), f100vol (volume). Developer Mode tidak menyentuh tiga kunci progress.
+function susunBonus(){      // set dipakai ulang saat refresh/reset biasa; set BARU hanya setelah bonusSetBaru()
+  const N = bonusQuestions.length; let set = bacaJ('f100bonusset', null);
+  if(!(Array.isArray(set) && set.length === BON.jumlahSoal && set.every(i => Number.isInteger(i) && i >= 0 && i < N))){
+    let pakai = bacaJ('f100bonusused', []).filter(i => Number.isInteger(i) && i >= 0 && i < N);
+    let sisa = [...Array(N).keys()].filter(i => !pakai.includes(i));
+    if(sisa.length < BON.jumlahSoal){ pakai = []; sisa = [...Array(N).keys()]; }          // stok habis: siklus baru
+    for(let i = sisa.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [sisa[i], sisa[j]] = [sisa[j], sisa[i]]; }
+    set = sisa.slice(0, BON.jumlahSoal); tulisJ('f100bonusused', [...pakai, ...set]); tulisJ('f100bonusset', set);
+  }
+  SOAL_BONUS = set.map(i => bonusQuestions[i]);   // referensi ke objek bank (edit Developer Mode langsung terlihat)
 }
-function kecualiBank(){     // nomor soal bank yang tidak boleh dipakai Babak 1/2: soal pinjaman + duplikat soal Bonus milik sendiri
-  const set = new Set(BON.pinjamDariBank), teks = new Set(bonusQuestions.map(q => bersih(q.question)));
-  questionBank.forEach((q,i) => { if (teks.has(bersih(q.question))) set.add(i+1); });
-  return set; }
+const bonusSetBaru = () => hapusKey('f100bonusset');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function resetBonus(){ clearInterval(bTimer); bTimer = null; bn = null; $('bonus').classList.remove('show'); }
 function masukBonus(){ if(!selesaiRonde) return;
@@ -2273,5 +2867,6 @@ function stopFW(){ clearInterval(fwT); fwT = null; P = []; }
 document.title = PENGATURAN.judul;
 $('judul').textContent = PENGATURAN.judul; $('subjudul').textContent = PENGATURAN.subjudul;
 [0,1].forEach(t => $('t'+t).querySelector('h2').textContent = PENGATURAN.tim[t]);
+{ const tersimpan = bacaJ('f100bank', null); if(validBank(tersimpan)) terapkanBank(tersimpan); }   // edit Developer Mode yang tersimpan
 mulai();
 </script></body></html>
